@@ -17,6 +17,11 @@ app.get("/about",(req,res)=>{
     res.send("About page");
 });
 
+// Route with parameters
+app.get("/users/:userId/books/:bookId",(req,res)=>{
+    res.send(`User ID: ${req.params.userId}, Book ID: ${req.params.bookId}`);
+});
+
 // Catch all other routes
 app.all('/*path',(req,res)=>{
     res.status(404).send("404 - Page not found.");
