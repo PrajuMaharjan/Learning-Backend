@@ -11,9 +11,23 @@ app.use(express.urlencoded({extended:true}));
 // Middleware to serve static files from a directory
 app.use(express.static("public"));
 
-// POST route that uses JSON middleware
-app.post("/api/users",(req,res)=>{
-    // req.body contains the parsed JSOn data
+// Middleware to clean and capitalize a name
+function cleanName(req,res,next){
+    if(typeof req.body?.name === "string"){
+        const trimmedName=req.body.name.trim();
+        const words=trimmedName.split(/\s+/);
+        const capitalizedName=words.map(word=>{
+            return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+        });
+        
+    req.body.name=capitalizedName.join(" ");
+    }
+    next();
+}
+
+// POST route that uses JSON middleware(cleanName)
+app.post("/api/users",cleanName,(req,res)=>{
+    // req.body contains the parsed JSON data
     console.log(req.body);
     res.status(201).json({message:"User created",user:req.body});
 });
