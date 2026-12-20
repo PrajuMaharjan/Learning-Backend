@@ -1,4 +1,5 @@
 const express=require("express");
+const path = require("path");
 const app = express();
 const port = 8080;
 
@@ -8,8 +9,15 @@ app.use(express.json());
 // Middleware to parse URL-encoded request bodies
 app.use(express.urlencoded({extended:true}));
 
-// Middleware to serve static files from a directory
+// Middleware to serve static files from the public directory
 app.use(express.static("public"));
+
+// Using absolute path(recommended)
+app.use("/images",express.static(path.join(__dirname,"public","images")));
+
+app.get("/see-static",(req,res)=>{
+    res.send(`<img src="/images/foto.jpg" alt="Foto">`);
+});
 
 // Middleware to clean and capitalize a name
 function cleanName(req,res,next){
