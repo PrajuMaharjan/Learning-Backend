@@ -59,9 +59,35 @@ app.get("/search",(req,res)=>{
     res.send(`Name: ${name}, Category: ${category || 'none'}`);
 });
 
+// Route that may throw an error
+app.get("/error",(req,res)=>{
+    // Demo error
+    throw new Error("Something went wrong!"); 
+});
+
+// ROute that uses next(error) for asynchronous code
+app.get("/async-error",(req,res,next)=>{
+    // Simulating an asynchronous operation that fails
+    setTimeout(()=>{
+        try{
+            // Something that might fail
+            const result = nonExistentFunction();
+            res.send(result);
+        }catch(error){
+            next(error);
+        }
+    },100);
+});
+
 // Catch all other routes
 app.all('/*path',(req,res)=>{
     res.status(404).send("404 - Page not found.");
+});
+
+// Error handling middleware. Must have four parameters
+app.use((err,req,res,next)=>{
+    console.error(err.stack);
+    res.status(500).send("Something is broken!");
 });
 
 // Start the server
