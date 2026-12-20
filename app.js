@@ -7,7 +7,7 @@ app.get("/",(req,res)=>{
     res.send("GET request to the homepage!");
 });
 
-// Respond to the POST request on the /about route 
+// Respond to the POST request on the root route 
 app.post("/",(req,res)=>{
     res.send("POST request to the homepage");
 });
@@ -20,6 +20,13 @@ app.get("/about",(req,res)=>{
 // Route with parameters
 app.get("/users/:userId/books/:bookId",(req,res)=>{
     res.send(`User ID: ${req.params.userId}, Book ID: ${req.params.bookId}`);
+});
+
+// Route handling query parameters
+app.get("/search",(req,res)=>{
+    // Access query parameters using req.query
+    const {name,category}=req.query;
+    res.send(`Name: ${name}, Category: ${category || 'none'}`);
 });
 
 // Catch all other routes
