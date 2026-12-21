@@ -1,5 +1,10 @@
 const express=require("express");
 const path = require("path");
+
+// Require the seperate routes
+const usersRouter = require("./routes/users");
+const productsRouter = require("./routes/products");
+
 const app = express();
 const port = 8080;
 
@@ -38,11 +43,6 @@ app.post("/api/users",cleanName,(req,res)=>{
     // req.body contains the parsed JSON data
     console.log(req.body);
     res.status(201).json({message:"User created",user:req.body});
-});
-
-// Respond to GET request on the root route
-app.get("/",(req,res)=>{
-    res.send("GET request to the homepage!");
 });
 
 // Respond to the POST request on the root route 
@@ -87,6 +87,13 @@ app.get("/async-error",(req,res,next)=>{
     },100);
 });
 
+// Use the custom route files
+app.use("/users",usersRouter);
+app.use("/products",productsRouter);
+
+app.get("/",(req,res)=>{
+    res.send("Main application home page");
+})
 // Catch all other routes
 app.all('/*path',(req,res)=>{
     res.status(404).send("404 - Page not found.");
