@@ -20,6 +20,13 @@ app.use(express.static("public"));
 // Using absolute path(recommended)
 app.use("/images",express.static(path.join(__dirname,"public","images")));
 
+// Set the view engine to EJS
+app.set("view engine","ejs");
+
+// Set the directory where the templates are located
+app.set("views","./views");
+
+// Send static image over the route
 app.get("/see-static",(req,res)=>{
     res.send(`<img src="/images/foto.jpg" alt="Foto">`);
 });
@@ -73,7 +80,7 @@ app.get("/error",(req,res)=>{
     throw new Error("Something went wrong!"); 
 });
 
-// ROute that uses next(error) for asynchronous code
+// Route that uses next(error) for asynchronous code
 app.get("/async-error",(req,res,next)=>{
     // Simulating an asynchronous operation that fails
     setTimeout(()=>{
@@ -91,9 +98,23 @@ app.get("/async-error",(req,res,next)=>{
 app.use("/users",usersRouter);
 app.use("/products",productsRouter);
 
+// Root route(http://localhost:8080)
 app.get("/",(req,res)=>{
     res.send("Main application home page");
 })
+
+// Route that renders a template
+app.get("/index",(req,res)=>{
+    const data = {
+            title:"Express Template Example",
+            message:"Hello from EJS!",
+            items:["Item 1","Item 2","Item 3"]
+    };
+
+    // Render the views/index.ejs template
+    res.render("index",data);
+});
+
 // Catch all other routes
 app.all('/*path',(req,res)=>{
     res.status(404).send("404 - Page not found.");
