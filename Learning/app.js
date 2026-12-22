@@ -2,8 +2,8 @@ const express=require("express");
 const path = require("path");
 
 // Require the seperate routes
-const usersRouter = require("./routes/users");
-const productsRouter = require("./routes/products");
+const usersRouter = require("../routes/users");
+const productsRouter = require("../routes/products");
 
 const app = express();
 const port = 8080;
